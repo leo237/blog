@@ -7,6 +7,9 @@ url: "https://blog.panigrahi.dev"
 baseurl: ""
 github_username: leo237
 
+# GoatCounter site code (panigrahi-dev.goatcounter.com); loaded only in production builds
+goatcounter: panigrahi-dev
+
 theme: minima
 plugins:
   - jekyll-feed
