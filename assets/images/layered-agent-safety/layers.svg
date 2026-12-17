@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">Layers of agent safety</title>
+  <desc id="desc">Concentric circles: the agent at the centre, inside an OS sandbox, inside dedicated compute, inside a private network. The agent's only route out is through a gateway on the edge of the network, which handles credentials, policy and audit before reaching internet and tools. A direct path to the internet is blocked.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f3b57"/>
+    </marker>
+  </defs>
+
+  <!-- rings, outer to inner -->
+  <circle cx="260" cy="260" r="234" fill="#eef3f8" stroke="#8aa3bf" stroke-width="1.5"/>
+  <circle cx="260" cy="260" r="172" fill="#dde7f1" stroke="#8aa3bf" stroke-width="1.5"/>
+  <circle cx="260" cy="260" r="110" fill="#c8d8e9" stroke="#8aa3bf" stroke-width="1.5"/>
+  <circle cx="260" cy="260" r="48" fill="#2f5d8a"/>
+
+  <!-- ring labels -->
+  <g fill="#1f2a37" text-anchor="middle">
+    <text x="260" y="52" font-size="15" font-weight="600">3. Private network</text>
+    <text x="260" y="70" font-size="12" fill="#4a5a6b">VPC · Kubernetes NetworkPolicy</text>
+    <text x="260" y="114" font-size="15" font-weight="600">2. Dedicated compute</text>
+    <text x="260" y="132" font-size="12" fill="#4a5a6b">microVM · gVisor</text>
+    <text x="260" y="176" font-size="15" font-weight="600">1. OS sandbox</text>
+    <text x="260" y="194" font-size="12" fill="#4a5a6b">Seatbelt · Landlock · seccomp</text>
+    <text x="260" y="266" font-size="17" font-weight="700" fill="#ffffff">Agent</text>
+  </g>
+
+  <!-- allowed path: agent -> gateway -> internet -->
+  <line x1="310" y1="260" x2="436" y2="260" stroke="#1f3b57" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="440" y="228" width="110" height="64" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="495" y="256" font-size="15" font-weight="700" fill="#1f2a37" text-anchor="middle">Gateway</text>
+  <text x="495" y="276" font-size="11.5" fill="#4a5a6b" text-anchor="middle">creds · policy · audit</text>
+  <line x1="550" y1="260" x2="596" y2="260" stroke="#1f3b57" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="600" y="234" width="112" height="52" rx="8" fill="#ffffff" stroke="#8aa3bf" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="656" y="256" font-size="14" font-weight="600" fill="#1f2a37" text-anchor="middle">Internet</text>
+  <text x="656" y="274" font-size="14" font-weight="600" fill="#1f2a37" text-anchor="middle">&amp; tools</text>
+
+  <!-- blocked path -->
+  <line x1="294" y1="294" x2="414" y2="414" stroke="#b23b3b" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke="#b23b3b" stroke-width="3" stroke-linecap="round">
+    <line x1="415" y1="415" x2="435" y2="435"/>
+    <line x1="435" y1="415" x2="415" y2="435"/>
+  </g>
+  <text x="446" y="452" font-size="13" fill="#b23b3b">no other way out</text>
+</svg>
